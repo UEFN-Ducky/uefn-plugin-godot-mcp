@@ -239,7 +239,10 @@ def saved_images(root: Path, text: str) -> list[str]:
 
 def _selected_project() -> str:
     try:
-        from backend.uefn_plugins.team_folders import current_project_root
+        try:
+            from backend.plugin_api import current_project_root
+        except ImportError:  # app older than backend.plugin_api
+            from backend.uefn_plugins.team_folders import current_project_root
 
         return current_project_root()
     except Exception:  # noqa: BLE001 — standalone tests have no host

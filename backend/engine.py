@@ -34,7 +34,10 @@ def state_dir() -> Path:
     Never the install folder: an editor Ducky started keeps its log open there, so Windows
     refused the Store's folder swap on update, and an update would wipe the token."""
     try:
-        from backend.uefn_plugins.panel_presence import plugin_local_dir
+        try:
+            from backend.plugin_api import plugin_local_dir
+        except ImportError:  # app older than backend.plugin_api
+            from backend.uefn_plugins.panel_presence import plugin_local_dir
 
         root = plugin_local_dir(PLUGIN_ID)
     except Exception:
