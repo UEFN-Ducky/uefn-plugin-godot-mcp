@@ -1,0 +1,27 @@
+# Builds this plugin's six compiled Store zips (Windows x64/arm64, Linux x86_64/arm64, macOS
+# arm64/x64) in this repo's own GitHub Actions, with this repo's own token: no stored secrets.
+# Ducky's "Release a desktop Store plugin" dispatches it, downloads the zips and publishes them
+# as one Store release. The build steps live in UEFN-Ducky/plugin-build.
+name: release
+run-name: release ${{ inputs.ref }} ${{ inputs.request }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "the commit or branch to build"
+        type: string
+        default: main
+      request:
+        description: "the caller's id for this build (the run's name)"
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    uses: UEFN-Ducky/plugin-build/.github/workflows/build-plugin.yml@main
+    with:
+      ref: ${{ inputs.ref }}
